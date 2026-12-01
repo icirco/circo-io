@@ -184,5 +184,19 @@
   <script>
     var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
   </script>
+  <!-- Cookieless visitor statistics (GoatCounter). Counts only when the page is actually shown, not when preloaded. -->
+  <script>
+    (function () {
+      function load() {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://gc.zgo.at/count.js";
+        s.setAttribute("data-goatcounter", "https://circo.goatcounter.com/count");
+        document.body.appendChild(s);
+      }
+      if (document.prerendering) document.addEventListener("prerenderingchange", load, { once: true });
+      else load();
+    })();
+  </script>
 </body>
 </html>

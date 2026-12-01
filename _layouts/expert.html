@@ -316,5 +316,19 @@
 
     <p class="end"><a href="{{ bio_url }}">{{ d.labels.bio_link[L] | escape }} →</a></p>
   </div>
+  <!-- Cookieless visitor statistics (GoatCounter). Counts only when the page is actually shown, not when preloaded. -->
+  <script>
+    (function () {
+      function load() {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://gc.zgo.at/count.js";
+        s.setAttribute("data-goatcounter", "https://circo.goatcounter.com/count");
+        document.body.appendChild(s);
+      }
+      if (document.prerendering) document.addEventListener("prerenderingchange", load, { once: true });
+      else load();
+    })();
+  </script>
 </body>
 </html>
