@@ -43,7 +43,7 @@ charts:
 
   - slug: venn-ai
     file: 05-venn-ai
-    title: Excited and scared by AI
+    title: AI
     alt: >-
       Hand-drawn Venn diagram of two circles: Excited by potential of AI and Scared by potential of AI.
       The overlap is hatched red and labelled me. Footnote: Sample size: 1. Margin of error: also 1.
@@ -66,7 +66,7 @@ charts:
 
   - slug: line-door
     file: 08-line-door
-    title: Happiness over time
+    title: Every time I go for a ride
     alt: >-
       Hand-drawn line chart. The y-axis is Happiness, the x-axis is Time.
       Happiness slowly declines to a low red point labelled opening the door, rises steeply to a black point labelled Hitting the trail,
@@ -81,7 +81,7 @@ charts:
 
   - slug: scatter-quiet
     file: 10-scatter-quiet
-    title: Finding somewhere quiet
+    title: Finding a quiet spot
     alt: >-
       Hand-drawn line chart. The y-axis is People with the same idea, the x-axis is Distance travelled to find somewhere quiet.
       The curve starts low at a red point labelled local mountain and rises ever more steeply with distance.
@@ -110,7 +110,7 @@ charts:
 
   - slug: pie-dread
     file: 14-pie-dread
-    title: Reaction to 15 °C in January
+    title: 15 °C in January
     alt: >-
       Eleven hand-drawn pie charts titled Reaction over time to 15 °C in January, one for each year from 2016 to 2026.
       The legend is Yeah, MTB in black and Deep existential dread in red. The red share grows each year,
@@ -141,7 +141,7 @@ charts:
 
   - slug: scatter-useful-red
     file: 18-scatter-useful-red
-    title: Stoke vs. usefulness
+    title: Fun vs. usefulness
     alt: >-
       Hand-drawn scatter plot on a red background. The y-axis is Stoke, the x-axis is Usefulness, with a dashed line sloping down.
       High stoke, low usefulness: First tracks on a powder day, Surfing a glassy point break,
