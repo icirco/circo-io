@@ -46,7 +46,7 @@ charts:
     title: AI
     alt: >-
       Hand-drawn Venn diagram of two circles: Excited by potential of AI and Scared by potential of AI.
-      The overlap is hatched red and labelled me. Footnote: Sample size: 1. Margin of error: also 1.
+      The overlap is hatched red and labelled me.
 
   - slug: bar-shortcuts
     file: 06-bar-shortcuts
