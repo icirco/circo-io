@@ -1,0 +1,163 @@
+# /charts/2026/ : "2026: My year in charts".
+# Edit titles and alt text here. Order = display order.
+# file: image in /assets/charts/2026/ (PNG original; -480.webp and -1080.webp are generated from it by tools/charts.py)
+# slug: URL of the chart page, /charts/2026/<slug>/ . Each slug also needs its stub page charts/2026/<slug>/index.html.
+# title: shown on the page and used as <title> / share title. alt: describes the image; also used as meta description.
+
+title: "2026: My year in charts"
+description: "20 hand-drawn charts about 2026."
+url: "https://circo.io/charts/2026/"
+image_dir: "/assets/charts/2026/"
+
+charts:
+  - slug: venn-mind
+    file: 01-venn-mind
+    title: Things on my mind in 2026
+    alt: >-
+      Hand-drawn Venn diagram of four overlapping ovals: Mountain biking, Skiing, AI will kill us all and Climate change will kill us all.
+      The centre where all four overlap is hatched red and labelled me. Other overlaps are labelled My social circle, Strava kudos from bots,
+      Where did the glacier go?, AI-predicted powder, I still don't own an e-bike, and Worst season of my life / best season for the rest of my life?
+      Title: Things on my mind in 2026.
+
+  - slug: scatter-gear-stoke
+    file: 02-scatter-gear-stoke
+    title: Stoke vs. cost of gear
+    alt: >-
+      Hand-drawn chart on a red background. The y-axis is Stoke, the x-axis is Cost of gear, from cheap to expensive.
+      A flat horizontal line shows stoke staying the same at every price.
+
+  - slug: bar-regrets
+    file: 03-bar-regrets
+    title: Regrets
+    alt: >-
+      Hand-drawn bar chart with two bars. Regrets is a tall hatched bar.
+      Regrets that involved going skiing is zero, only a thin red line on the baseline.
+
+  - slug: line-bakery
+    file: 04-line-bakery
+    title: Sport nutrition
+    alt: >-
+      Hand-drawn line chart titled Sport Nutrition. The y-axis is Average speed, the x-axis is km.
+      Speed declines steadily until a red point labelled random kebap shop, then a red line climbs sharply to a peak
+      before dropping vertically to zero and staying flat.
+
+  - slug: venn-ai
+    file: 05-venn-ai
+    title: AI
+    alt: >-
+      Hand-drawn Venn diagram of two circles: Excited by potential of AI and Scared by potential of AI.
+      The overlap is hatched red and labelled me.
+
+  - slug: bar-shortcuts
+    file: 06-bar-shortcuts
+    title: Shortcuts
+    alt: >-
+      Hand-drawn horizontal bar chart on a red background. Shortcuts taken is a long hatched bar.
+      Shortcuts that were actually shorter has no bar at all.
+
+  - slug: start-time
+    file: 07-start-time
+    title: Planned vs. actual start time
+    alt: >-
+      Hand-drawn dot chart of start times on a 5:00 to 15:00 axis, with an open circle for planned and a red dot for left.
+      Dawn patrol: planned about 5:30, left about 7:50. Alpine pass ride: planned 7:00, left about 9:40.
+      Powder day: planned about 6:50, left about 7:05. Group ride (I lead): planned 8:00, left about 8:55.
+      Quick spin: planned 12:00, left about 13:20.
+
+  - slug: line-door
+    file: 08-line-door
+    title: Every time I go for a ride
+    alt: >-
+      Hand-drawn line chart. The y-axis is Happiness, the x-axis is Time.
+      Happiness slowly declines to a low red point labelled opening the door, rises steeply to a black point labelled Hitting the trail,
+      then keeps climbing steadily.
+
+  - slug: pie-time
+    file: 09-pie-time
+    title: My free time
+    alt: >-
+      Hand-drawn pie chart titled My free time, split into two equal halves:
+      Riding / skiing, hatched red, and Thinking about riding / skiing, hatched black.
+
+  - slug: scatter-quiet
+    file: 10-scatter-quiet
+    title: Finding a quiet spot
+    alt: >-
+      Hand-drawn line chart. The y-axis is People with the same idea, the x-axis is Distance travelled to find somewhere quiet.
+      The curve starts low at a red point labelled local mountain and rises ever more steeply with distance.
+
+  - slug: venn-pack
+    file: 11-venn-pack
+    title: What's in my pack
+    alt: >-
+      Hand-drawn Venn diagram. A large circle, Stuff in my pack, barely overlaps a smaller circle, Stuff I needed.
+      The thin overlap is hatched red and labelled snacks.
+
+  - slug: line-stoke
+    file: 12-line-stoke
+    title: Stoke vs. actual conditions
+    alt: >-
+      Hand-drawn line chart with two lines and no axis labels. Level of stoke, in red, stays high and nearly flat.
+      Actual conditions, in black, swings up and down and only meets the stoke line at three brief peaks.
+
+  - slug: line-forecast
+    file: 13-line-forecast
+    title: Every time I go out solo
+    alt: >-
+      Hand-drawn line chart titled Every time I go out solo. The y-axis runs Grim, Meh, OK, Good, Epic.
+      A red line labelled What I told everyone stays flat at Epic. A black line labelled Actual conditions zigzags between Grim and OK,
+      touching Epic only twice; one peak is annotated "You should have been there!"
+
+  - slug: pie-dread
+    file: 14-pie-dread
+    title: 15 °C in January
+    alt: >-
+      Eleven hand-drawn pie charts titled Reaction over time to 15 °C in January, one for each year from 2016 to 2026.
+      The legend is Yeah, MTB in black and Deep existential dread in red. The red share grows each year,
+      from a thin sliver in 2016 to about half in 2024 and nearly the whole pie in 2026.
+
+  - slug: bar-excel
+    file: 15-bar-excel
+    title: A day on the mountain
+    alt: >-
+      Hand-drawn horizontal bar chart. The x-axis is A day on the mountain = good day. Bars shrink from top to bottom:
+      Powder day, Deep and heavy, Slush, Flat light, Icy hardpack, Snirt, Headwind both ways, Sideways sleet, basically Mud.
+      All are positive. Below a dashed line, a red bar labelled Doing Excel sheets is the only one going negative.
+
+  - slug: scatter-temp
+    file: 16-scatter-temp
+    title: Dressing for the weather
+    alt: >-
+      Hand-drawn scatter plot of red dots. The y-axis is Temperature I dressed for, the x-axis is Actual temperature.
+      A dashed diagonal labelled dressed correctly splits the areas marked underdressed and overdressed;
+      the dots scatter widely on both sides of it. Footnote: Forgot wind chill.
+
+  - slug: bar-sleep
+    file: 17-bar-sleep
+    title: Quality of sleep
+    alt: >-
+      Hand-drawn bar chart. The y-axis is Quality of sleep. At home is a medium bar, Random hotel is a short bar,
+      and In my van, in red, is the tallest bar, well above a dashed line at the At home level.
+
+  - slug: scatter-useful-red
+    file: 18-scatter-useful-red
+    title: Fun vs. usefulness
+    alt: >-
+      Hand-drawn scatter plot on a red background. The y-axis is Stoke, the x-axis is Usefulness, with a dashed line sloping down.
+      High stoke, low usefulness: First tracks on a powder day, Surfing a glassy point break,
+      Riding a bike down a mountain (for no reason), Karaoke party, Rock'n'roll at max volume.
+      Low stoke, high usefulness: Riding a bike to work, Doing dishes, Excel sheets, Doing taxes.
+
+  - slug: venn-love
+    file: 19-venn-love
+    title: Things I love
+    alt: >-
+      Hand-drawn Venn diagram of two circles that almost completely overlap: Things I love and Things that are disappearing.
+      The overlap, nearly all of both circles, is hatched red.
+
+  - slug: bar-once
+    file: 20-bar-once
+    title: Once-in-a-century weather, 2026
+    alt: >-
+      Hand-drawn bar chart titled "Once-in-a-century" weather events, 2026. Expected is almost zero, a flat black line.
+      Occurred is a tall red hatched bar.

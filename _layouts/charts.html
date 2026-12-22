@@ -1,0 +1,459 @@
+{%- comment -%}
+  /charts/2026/ grid and /charts/2026/<slug>/ chart pages. Content: _data/charts_2026.yml.
+  A page with front matter "slug" is a chart page; without it, the grid.
+  Without JavaScript every page is complete static HTML; with it, the grid opens a carousel
+  and chart pages swipe between charts. Both keep the address bar on the chart's permalink.
+{%- endcomment -%}
+{%- assign d = site.data.charts_2026 -%}
+{%- assign n = d.charts.size -%}
+{%- assign idx = -1 -%}
+{%- if page.slug -%}{%- for c in d.charts -%}{%- if c.slug == page.slug -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- if idx >= 0 -%}
+  {%- assign cur = d.charts[idx] -%}
+  {%- assign self_url = d.url | append: cur.slug | append: "/" -%}
+  {%- assign doc_title = cur.title | append: " | " | append: d.title -%}
+  {%- assign desc = cur.alt -%}
+  {%- assign og_file = cur.file -%}
+  {%- assign og_alt = cur.alt -%}
+  {%- assign og_type = "article" -%}
+{%- else -%}
+  {%- assign cur = d.charts[0] -%}
+  {%- assign self_url = d.url -%}
+  {%- assign doc_title = d.title -%}
+  {%- assign desc = d.description -%}
+  {%- assign og_file = cur.file -%}
+  {%- assign og_alt = cur.alt -%}
+  {%- assign og_type = "website" -%}
+{%- endif -%}
+{%- assign og_image = "https://circo.io" | append: d.image_dir | append: og_file | append: ".png" -%}
+{%- assign view_sizes = "min(92vw, calc(100svh - 230px), 860px)" -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ doc_title | escape }}</title>
+  <meta name="description" content="{{ desc | escape }}">
+  <link rel="canonical" href="{{ self_url }}">
+  <meta name="author" content="Julian Circo">
+  <meta name="theme-color" content="#0E0F10">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Share previews -->
+  <meta property="og:type" content="{{ og_type }}">
+  <meta property="og:url" content="{{ self_url }}">
+  <meta property="og:site_name" content="circo.io">
+  <meta property="og:title" content="{{ doc_title | escape }}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="{{ og_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ doc_title | escape }}">
+  <meta name="twitter:description" content="{{ desc | escape }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="{{ og_alt | escape }}">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  {%- if idx >= 0 %}
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="{{ d.image_dir }}{{ cur.file }}-480.webp 480w, {{ d.image_dir }}{{ cur.file }}-1080.webp 1080w" imagesizes="{{ view_sizes }}">
+  {%- endif %}
+
+  <script type="application/ld+json">
+  {%- if idx >= 0 %}
+  {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "url": "{{ self_url }}",
+    "contentUrl": "{{ og_image }}",
+    "name": {{ cur.title | jsonify }},
+    "description": {{ cur.alt | jsonify }},
+    "width": 1080,
+    "height": 1080,
+    "inLanguage": "en",
+    "isPartOf": { "@type": "CollectionPage", "name": {{ d.title | jsonify }}, "url": "{{ d.url }}" },
+    "creator": { "@type": "Person", "@id": "https://circo.io/#me", "name": "Julian Circo", "url": "https://circo.io/" }
+  }
+  {%- else %}
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": {{ d.title | jsonify }},
+    "url": "{{ d.url }}",
+    "inLanguage": "en",
+    "image": "{{ og_image }}",
+    "author": { "@type": "Person", "@id": "https://circo.io/#me", "name": "Julian Circo", "url": "https://circo.io/" }
+  }
+  {%- endif %}
+  </script>
+
+  <style>
+    @font-face { font-family: "Geist"; src: url("/assets/fonts/geist.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Geist Mono"; src: url("/assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    :root {
+      --bg: #0E0F10;
+      --ink: #EDEBE6;
+      --muted: #A19E97;
+      --faint: #8C8982;
+      --line: rgba(255, 255, 255, .08);
+      --accent: #F2B254;   /* Life amber, as on the homepage */
+      --label: #C9A06A;
+      --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --pad: clamp(20px, 4vw, 48px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    img { display: block; max-width: 100%; height: auto; }
+    [hidden] { display: none !important; }
+
+    .col { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad) 96px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-family: var(--mono); font-size: 13px; }
+    header a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+
+    /* Grid */
+    .intro { padding: clamp(32px, 7vw, 88px) 0 clamp(32px, 5vw, 56px); }
+
+    /* Short post above the grid (charts/2026/index.md) */
+    .post { max-width: 62ch; margin-top: clamp(24px, 3.5vw, 36px); font-size: 18px; line-height: 1.65; color: #CFCCC6; }
+    .post > * { margin: 0; }
+    .post > * + * { margin-top: 1.05em; }
+    .post a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(242, 178, 84, .4); text-underline-offset: 4px; }
+    .post a:hover { text-decoration-color: var(--accent); }
+    .post strong { color: var(--ink); font-weight: 500; }
+    .post h2, .post h3 { margin-top: 1.8em; font-size: 20px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); }
+    .post ul, .post ol { padding-left: 1.2em; }
+    .post li + li { margin-top: .35em; }
+    .post blockquote { padding-left: 18px; border-left: 2px solid rgba(242, 178, 84, .5); color: var(--muted); }
+    @media (max-width: 560px) { .post { font-size: 17px; } }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .thumb { display: flex; flex-direction: column; gap: 10px; }
+    .thumb img { width: 100%; aspect-ratio: 1; border-radius: 6px; background: #1A1B1C; transition: transform .25s ease, box-shadow .25s ease; }
+    .thumb span { font-size: 13px; line-height: 1.35; color: var(--faint); transition: color .2s ease; }
+    .thumb:hover img, .thumb:focus-visible img { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+    .thumb:hover span, .thumb:focus-visible span { color: var(--accent); }
+    .thumb:focus-visible { outline-offset: 6px; }
+
+    /* One chart: used on chart pages and inside the carousel */
+    .viewer { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: clamp(8px, 2vw, 24px); }
+    .viewer .head { width: 100%; max-width: 860px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .viewer h1, .viewer h2 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+    .count { font-family: var(--mono); font-size: 13px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .stage { width: 100%; display: flex; justify-content: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .stage img { width: min(92vw, calc(100svh - 230px), 860px); min-width: 260px; aspect-ratio: 1; border-radius: 8px; background: #1A1B1C; -webkit-user-drag: none; }
+    .stage img.in-next { animation: in-next .28s ease-out; }
+    .stage img.in-prev { animation: in-prev .28s ease-out; }
+    @keyframes in-next { from { opacity: .3; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @keyframes in-prev { from { opacity: .3; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+
+    .bar { width: 100%; max-width: 860px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; }
+    .pager, .acts { display: flex; gap: 6px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+      border: 1px solid rgba(242, 178, 84, .3); border-radius: 999px; background: none; color: var(--ink);
+      font: inherit; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .btn:hover { background: rgba(242, 178, 84, .08); border-color: var(--accent); color: var(--accent); }
+    .btn[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+    .btn svg { flex: none; }
+
+    /* Carousel overlay (grid page, JS only) */
+    dialog.carousel {
+      width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 var(--pad);
+      border: 0; background: rgba(14, 15, 16, .97); color: var(--ink);
+      overflow-y: auto; overscroll-behavior: contain;
+    }
+    dialog.carousel::backdrop { background: rgba(14, 15, 16, .9); }
+    dialog.carousel[open] { animation: fade .2s ease-out; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .carousel .top { display: flex; justify-content: flex-end; padding: 12px 0 0; }
+    .carousel .close { border-color: transparent; padding: 0 10px; }
+    .carousel .viewer { padding-top: 0; padding-bottom: 24px; }
+    html.locked { overflow: hidden; }
+
+    @media (max-width: 560px) {
+      .bar { justify-content: center; }
+      .pager { width: 100%; justify-content: space-between; }
+      .acts { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="col">
+    <header>
+      <a href="https://circo.io/">← circo.io</a>
+      {%- if idx >= 0 %}
+      <a href="/charts/2026/">All charts</a>
+      {%- endif %}
+    </header>
+
+    <main>
+    {%- if idx >= 0 %}
+      {%- assign pi = idx | minus: 1 -%}
+      {%- assign ni = idx | plus: 1 %}
+      <article class="viewer" data-index="{{ idx }}">
+        <div class="head">
+          <h1 data-title>{{ cur.title | escape }}</h1>
+          <span class="count" data-count>{{ idx | plus: 1 }} / {{ n }}</span>
+        </div>
+        <div class="stage" data-stage>
+          <picture>
+            <source type="image/webp" srcset="{{ d.image_dir }}{{ cur.file }}-480.webp 480w, {{ d.image_dir }}{{ cur.file }}-1080.webp 1080w" sizes="{{ view_sizes }}">
+            <img data-img src="{{ d.image_dir }}{{ cur.file }}.png" alt="{{ cur.alt | escape }}" width="1080" height="1080" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="bar">
+          <nav class="pager" aria-label="Charts">
+            {%- if pi >= 0 %}{% assign p = d.charts[pi] %}
+            <a class="btn" data-prev href="/charts/2026/{{ p.slug }}/" rel="prev" aria-label="Previous: {{ p.title | escape }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</a>
+            {%- else %}
+            <a class="btn" data-prev aria-disabled="true" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</a>
+            {%- endif %}
+            {%- if ni < n %}{% assign q = d.charts[ni] %}
+            <a class="btn" data-next href="/charts/2026/{{ q.slug }}/" rel="next" aria-label="Next: {{ q.title | escape }}">Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            {%- else %}
+            <a class="btn" data-next aria-disabled="true" aria-label="Next">Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            {%- endif %}
+          </nav>
+          <div class="acts">
+            <button type="button" class="btn" data-copy hidden aria-live="polite">Copy link</button>
+            <button type="button" class="btn" data-share hidden>Share</button>
+          </div>
+        </div>
+      </article>
+    {%- else %}
+      <div class="intro">
+        <h1>{{ d.title | escape }}</h1>
+        {%- assign post = content | strip %}
+        {%- if post != "" %}
+        <div class="post">
+          {{ post }}
+        </div>
+        {%- endif %}
+      </div>
+      <ul class="grid">
+        {%- for c in d.charts %}
+        <li><a class="thumb" href="/charts/2026/{{ c.slug }}/" data-index="{{ forloop.index0 }}">
+          <picture>
+            <source type="image/webp" srcset="{{ d.image_dir }}{{ c.file }}-480.webp 480w, {{ d.image_dir }}{{ c.file }}-1080.webp 1080w" sizes="(min-width: 1248px) 270px, (min-width: 1024px) 22vw, (min-width: 640px) 30vw, 46vw">
+            <img src="{{ d.image_dir }}{{ c.file }}.png" alt="{{ c.alt | escape }}" width="1080" height="1080" {% if forloop.index0 < 4 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+          </picture>
+          <span>{{ c.title | escape }}</span>
+        </a></li>
+        {%- endfor %}
+      </ul>
+    {%- endif %}
+    </main>
+  </div>
+
+  {%- if idx < 0 %}
+  <dialog class="carousel" aria-label="{{ d.title | escape }}">
+    <div class="top"><button type="button" class="btn close" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="viewer">
+      <div class="head">
+        <h2 data-title></h2>
+        <span class="count" data-count></span>
+      </div>
+      <div class="stage" data-stage>
+        <img data-img alt="" width="1080" height="1080" decoding="async">
+      </div>
+      <div class="bar">
+        <nav class="pager" aria-label="Charts">
+          <a class="btn" data-prev><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</a>
+          <a class="btn" data-next>Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <div class="acts">
+          <button type="button" class="btn" data-copy hidden aria-live="polite">Copy link</button>
+          <button type="button" class="btn" data-share hidden>Share</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  {%- endif %}
+
+  <script type="application/json" id="charts-data">{"title": {{ d.title | jsonify }}, "dir": {{ d.image_dir | jsonify }}, "charts": {{ d.charts | jsonify }}}</script>
+  <script>
+  (function () {
+    var data = JSON.parse(document.getElementById("charts-data").textContent);
+    var charts = data.charts, N = charts.length, BASE = "/charts/2026/";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var SIZES = "{{ view_sizes }}";
+
+    function urlOf(i) { return BASE + charts[i].slug + "/"; }
+    function absUrl(i) { return location.origin + urlOf(i); }
+    function srcset(c) { return data.dir + c.file + "-480.webp 480w, " + data.dir + c.file + "-1080.webp 1080w"; }
+    function docTitle(i) { return charts[i].title + " | " + data.title; }
+    function indexFromPath(p) {
+      for (var i = 0; i < N; i++) if (p === urlOf(i) || p === urlOf(i).slice(0, -1)) return i;
+      return -1;
+    }
+    function count(path) { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: path }); }
+    function preload(i) {
+      if (i < 0 || i >= N) return;
+      var im = new Image(); im.sizes = SIZES; im.srcset = srcset(charts[i]);
+    }
+
+    // Binds one .viewer (chart page or carousel); go(i) is how it moves to another chart.
+    function Viewer(root, go) {
+      var img = root.querySelector("[data-img]"), title = root.querySelector("[data-title]"), cnt = root.querySelector("[data-count]");
+      var prev = root.querySelector("[data-prev]"), next = root.querySelector("[data-next]");
+      var copy = root.querySelector("[data-copy]"), share = root.querySelector("[data-share]");
+      var stage = root.querySelector("[data-stage]"), copyTimer;
+      var cur = root.hasAttribute("data-index") ? +root.getAttribute("data-index") : -1;   // server-rendered chart stays as is
+
+      function setLink(a, i, label) {
+        if (i < 0 || i >= N) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.setAttribute("aria-label", label); }
+        else { a.href = urlOf(i); a.removeAttribute("aria-disabled"); a.setAttribute("aria-label", label + ": " + charts[i].title); }
+      }
+      function show(i, dir) {
+        var c = charts[i];
+        if (i !== cur) {
+          // Replace the picture with a plain responsive <img> so swapping is one element
+          var fresh = document.createElement("img");
+          fresh.setAttribute("data-img", ""); fresh.width = 1080; fresh.height = 1080; fresh.decoding = "async";
+          fresh.sizes = SIZES; fresh.srcset = srcset(c); fresh.src = data.dir + c.file + ".png"; fresh.alt = c.alt;
+          if (dir && !reduce) fresh.className = dir > 0 ? "in-next" : "in-prev";
+          stage.replaceChildren(fresh); img = fresh;
+        }
+        cur = i;
+        title.textContent = c.title;
+        cnt.textContent = (i + 1) + " / " + N;
+        setLink(prev, i - 1, "Previous"); setLink(next, i + 1, "Next");
+        copy.textContent = "Copy link";
+        preload(i - 1); preload(i + 1);
+      }
+      function step(d) { var j = cur + d; if (j >= 0 && j < N) go(j, d); }
+
+      prev.addEventListener("click", function (e) { e.preventDefault(); step(-1); });
+      next.addEventListener("click", function (e) { e.preventDefault(); step(1); });
+
+      // Swipe (touch and pen; mouse drags too)
+      var x0 = null, y0 = 0;
+      stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
+      stage.addEventListener("pointerup", function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+      });
+      stage.addEventListener("pointercancel", function () { x0 = null; });
+
+      copy.hidden = false;
+      copy.addEventListener("click", function () {
+        var url = absUrl(cur);
+        function done() { copy.textContent = "Copied"; clearTimeout(copyTimer); copyTimer = setTimeout(function () { copy.textContent = "Copy link"; }, 2000); }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+        function fallback() {
+          var t = document.createElement("textarea"); t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+          root.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (err) {} t.remove();
+        }
+      });
+      if (navigator.share) {
+        share.hidden = false;
+        share.addEventListener("click", function () {
+          navigator.share({ title: docTitle(cur), url: absUrl(cur) }).catch(function () {});
+        });
+      }
+      return { show: show, step: step, get index() { return cur; } };
+    }
+
+    function keys(v, active) {
+      document.addEventListener("keydown", function (e) {
+        if (!active() || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "ArrowLeft") { e.preventDefault(); v.step(-1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); v.step(1); }
+      });
+    }
+
+    var page = document.querySelector("main > .viewer");
+    if (page) {
+      // Chart page: move between charts in place, keeping the address bar on the permalink.
+      var pv = Viewer(page, function (i, dir) {
+        pv.show(i, dir);
+        history.replaceState({ chart: i }, "", urlOf(i));
+        document.title = docTitle(i);
+        document.querySelector('link[rel="canonical"]').href = "https://circo.io" + urlOf(i);
+        count(urlOf(i));
+      });
+      pv.show(+page.getAttribute("data-index"), 0);
+      keys(pv, function () { return true; });
+      return;
+    }
+
+    // Grid page: thumbnails open the carousel at the chart's permalink; Back closes it.
+    var dlg = document.querySelector("dialog.carousel");
+    if (!dlg || !dlg.showModal) return;
+    var gridTitle = document.title, opener = null;
+    var cv = Viewer(dlg.querySelector(".viewer"), function (i, dir) {
+      cv.show(i, dir);
+      history.replaceState({ chart: i }, "", urlOf(i));
+      document.title = docTitle(i);
+      count(urlOf(i));
+    });
+    function open(i, push) {
+      cv.show(i, 0);
+      if (push) history.pushState({ chart: i }, "", urlOf(i));
+      document.title = docTitle(i);
+      if (!dlg.open) { document.documentElement.classList.add("locked"); dlg.showModal(); dlg.querySelector("[data-close]").focus(); }
+      count(urlOf(i));
+    }
+    function shut() {
+      if (!dlg.open) return;
+      dlg.close();
+    }
+    dlg.addEventListener("close", function () {
+      document.documentElement.classList.remove("locked");
+      document.title = gridTitle;
+      var t = document.querySelector('.thumb[data-index="' + cv.index + '"]') || opener;
+      if (t) t.focus();
+      // Closed with Esc or the close button: step back to the grid URL
+      if (history.state && history.state.chart !== undefined) history.back();
+    });
+    dlg.querySelector("[data-close]").addEventListener("click", shut);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
+    keys(cv, function () { return dlg.open; });
+
+    document.querySelector(".grid").addEventListener("click", function (e) {
+      var a = e.target.closest(".thumb");
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); opener = a;
+      open(+a.getAttribute("data-index"), true);
+    });
+    window.addEventListener("popstate", function () {
+      var i = history.state && history.state.chart !== undefined ? history.state.chart : indexFromPath(location.pathname);
+      if (i >= 0) open(i, false); else shut();
+    });
+  })();
+  </script>
+  <!-- Cookieless visitor statistics (GoatCounter). Counts only when the page is actually shown, not when preloaded. -->
+  <script>
+    (function () {
+      function load() {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://gc.zgo.at/count.js";
+        s.setAttribute("data-goatcounter", "https://circo.goatcounter.com/count");
+        document.body.appendChild(s);
+      }
+      if (document.prerendering) document.addEventListener("prerenderingchange", load, { once: true });
+      else load();
+    })();
+  </script>
+</body>
+</html>
