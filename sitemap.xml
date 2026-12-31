@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://circo.io/charts/2026/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circo.io/charts/2026/venn-mind/</loc>
@@ -103,5 +103,9 @@
   <url>
     <loc>https://circo.io/charts/2026/bar-once/</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://circo.io/charts/2026/weapon-of-choice/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>

@@ -5,7 +5,7 @@
 # title: shown on the page and used as <title> / share title. alt: describes the image; also used as meta description.
 
 title: "2026: My year in charts"
-description: "20 hand-drawn charts about 2026."
+description: "21 hand-drawn charts about 2026."
 url: "https://circo.io/charts/2026/"
 image_dir: "/assets/charts/2026/"
 
@@ -161,3 +161,12 @@ charts:
     alt: >-
       Hand-drawn bar chart titled "Once-in-a-century" weather events, 2026. Expected is almost zero, a flat black line.
       Occurred is a tall red hatched bar.
+
+  - slug: weapon-of-choice
+    file: 21-weapon-of-choice
+    title: Weapon of choice
+    alt: >-
+      Hand-drawn chart titled Weapon of choice. 36 surface conditions run down the side, from Smooth black tarmac to Bottomless. Face shots.
+      Four vertical bars show the range each one covers. Road bike: Smooth black tarmac to Strade bianche.
+      Gravel bike: Smooth black tarmac to Frozen ruts. MTB: Potholes to Dust on crust.
+      Ski, in red: Corn to Bottomless. Face shots.
